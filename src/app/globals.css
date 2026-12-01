@@ -8,9 +8,24 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-gold-400 selection:text-black;
   }
+}
+
+/* Hide horizontal scrollbars for clean carousel/tab strips */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* Custom scrollbars */

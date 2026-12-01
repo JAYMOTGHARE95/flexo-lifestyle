@@ -19,6 +19,7 @@ import { useCart } from '@/context/CartContext';
 import { getProductsData, getCategoriesData } from '@/lib/products-data';
 import { getSiteSettings } from '@/lib/site-settings';
 import { SiteSettings, Product, Category } from '@/lib/types';
+import CustomerBrowseDrawer from '@/components/layout/CustomerBrowseDrawer';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -131,37 +132,41 @@ export default function Navbar() {
             : 'bg-zinc-950/70 backdrop-blur-sm border-b border-zinc-900 py-4.5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
-            {/* Mobile Hamburger Button */}
-            <div className="flex items-center gap-3 lg:hidden">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
+            {/* Upper-Left 3-Line Customer Browse Button + Brand Logo (Visible on Desktop & Mobile) */}
+            <div className="flex items-center gap-2 sm:gap-3.5 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="p-2 -ml-2 text-zinc-300 hover:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-gold-400"
-                aria-label="Open mobile navigation menu"
+                className="p-2 rounded-xl bg-zinc-900/80 border border-zinc-800 hover:border-gold-400/60 text-zinc-200 hover:text-gold-400 transition-all focus:outline-none focus:ring-1 focus:ring-gold-400 shrink-0 flex items-center gap-1.5"
+                aria-label="Open category navigation menu"
+                title="Browse Categories"
               >
-                <Menu className="w-6 h-6" />
+                <Menu className="w-5 h-5" />
+                <span className="hidden md:inline text-[11px] font-bold uppercase tracking-wider">
+                  Menu
+                </span>
               </button>
+
+              {/* Brand Logo */}
+              <Link href="/" className="flex items-center gap-1.5 group min-w-0">
+                <span className="font-display font-black text-base sm:text-xl md:text-2xl tracking-tighter text-white group-hover:text-gold-400 transition-colors truncate">
+                  {brandName}
+                </span>
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0" />
+              </Link>
             </div>
 
-            {/* Brand Logo */}
-            <Link href="/" className="flex items-center gap-2 group">
-              <span className="font-display font-black text-xl sm:text-2xl md:text-3xl tracking-tighter text-white group-hover:text-gold-400 transition-colors">
-                {brandName}
-              </span>
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-gold-400" />
-            </Link>
-
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center space-x-7 text-sm font-medium tracking-wide">
+            {/* Desktop Quick Navigation Links */}
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium tracking-wide overflow-x-auto scrollbar-none max-w-[54%]">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
                 return (
                   <Link
                     key={link.name}
                     href={link.href}
-                    className={`relative py-1 transition-colors duration-200 uppercase text-xs tracking-widest ${
+                    className={`relative py-1 whitespace-nowrap transition-colors duration-200 uppercase text-xs tracking-widest shrink-0 ${
                       isActive ? 'text-gold-400 font-semibold' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -179,7 +184,7 @@ export default function Navbar() {
             </nav>
 
             {/* Right Action Icons: Search + Cart */}
-            <div className="flex items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               {/* Search Toggle */}
               <button
                 type="button"
@@ -284,89 +289,16 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Drawer Navigation */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 lg:hidden"
-            />
-            <motion.div
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed inset-y-0 left-0 w-[85%] max-w-sm bg-zinc-950 border-r border-zinc-800 p-6 z-50 overflow-y-auto flex flex-col justify-between lg:hidden"
-            >
-              <div>
-                <div className="flex items-center justify-between pb-6 border-b border-zinc-800">
-                  <Link href="/" className="font-display font-black text-2xl tracking-tighter text-white">
-                    {brandName}
-                  </Link>
-                  <button
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 text-zinc-400 hover:text-white rounded-lg"
-                    aria-label="Close navigation menu"
-                  >
-                    <X className="w-6 h-6" />
-                  </button>
-                </div>
-
-                <div className="py-6 space-y-4">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      className="block text-lg font-medium text-zinc-300 hover:text-gold-400 py-1 transition-colors"
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                  <div className="pt-4 border-t border-zinc-800 space-y-3">
-                    <Link
-                      href="/track-order"
-                      className="flex items-center gap-2 text-sm text-zinc-400 hover:text-white"
-                    >
-                      <Truck className="w-4 h-4 text-gold-400" />
-                      <span>Track Your Order</span>
-                    </Link>
-                    {settings.whatsappGroupLink && (
-                      <a
-                        href={settings.whatsappGroupLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300"
-                      >
-                        <MessageCircle className="w-4 h-4 text-emerald-400" />
-                        <span>Join WhatsApp Community</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-6 border-t border-zinc-800">
-                <a
-                  href={`https://wa.me/${whatsappNumber}?text=Hi%20Flexo%20Lifestyle%2C%20I%20want%20to%20order`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-sm transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Order on WhatsApp</span>
-                </a>
-                <p className="text-[11px] text-zinc-500 text-center mt-3">
-                  100% Free Tier E-Commerce Stack • Powered by Next.js & Supabase
-                </p>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      {/* Visual Customer Browse Drawer (Desktop & Mobile) */}
+      <CustomerBrowseDrawer
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        brandName={brandName}
+        categories={categories}
+        products={products}
+        settings={settings}
+        whatsappNumber={whatsappNumber}
+      />
     </>
   );
 }

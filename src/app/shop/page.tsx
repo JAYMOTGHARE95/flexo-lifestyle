@@ -59,14 +59,12 @@ function ShopContent() {
 
   // Sync category or search from URL if changed
   useEffect(() => {
-    if (searchParams.get('category')) {
-      setSelectedCategory(searchParams.get('category') || 'all');
-    }
-    if (searchParams.get('subcategory')) {
-      setSelectedSubcategory(searchParams.get('subcategory') || 'all');
-    }
+    setSelectedCategory(searchParams.get('category') || 'all');
+    setSelectedSubcategory(searchParams.get('subcategory') || 'all');
     if (searchParams.get('search') !== null) {
       setSearchQuery(searchParams.get('search') || '');
+    } else {
+      setSearchQuery('');
     }
   }, [searchParams]);
 

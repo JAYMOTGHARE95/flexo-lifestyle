@@ -30,7 +30,7 @@ export default function AdminLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || 'FLEXO LIFESTYLE';
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@flexolifestyle.com';
+  const adminEmail = process.env.ADMIN_EMAIL || 'jaymotghare95@gmail.com';
 
   useEffect(() => {
     // Check if on login route

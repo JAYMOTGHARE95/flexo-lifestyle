@@ -1,6 +1,40 @@
 {
   "products": [
     {
+      "id": "prod-1796151559548",
+      "name": "rgrgvvv",
+      "slug": "rgrgvvv",
+      "category": "fashion-clothing",
+      "subcategory": "oversized-tees",
+      "price": 6554,
+      "discountPrice": 465646,
+      "description": "egrrdjhdgdsd\n",
+      "stock": 20,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Pitch Black",
+          "hex": "#27272a"
+        },
+        {
+          "name": "Bone White",
+          "hex": "#27272a"
+        }
+      ],
+      "images": [
+        "/uploads/1796151532956-thzky-WhatsApp_Image_2026-11-23_at_19_56_32.jpeg"
+      ],
+      "isFeatured": false,
+      "isActive": true,
+      "rating": 5,
+      "reviewCount": 1
+    },
+    {
       "id": "prod-1",
       "name": "Obsidian Heavyweight Oversized Hoodie",
       "slug": "obsidian-heavyweight-oversized-hoodie",
@@ -676,5 +710,5 @@
     "announcementCoupon": "FLEXO10",
     "freeShippingThreshold": 999
   },
-  "updatedAt": 1796131768440
+  "updatedAt": 1796151560032
 }
