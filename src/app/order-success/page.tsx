@@ -25,7 +25,7 @@ function OrderSuccessContent() {
   const [loading, setLoading] = useState(true);
 
   const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || 'FLEXO LIFESTYLE';
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919876543210';
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919579735623';
 
   useEffect(() => {
     // Fire celebration confetti

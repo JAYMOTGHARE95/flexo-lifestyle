@@ -18,7 +18,7 @@ export default function WhatsAppFloat() {
   }, []);
 
   const brandName = settings.brandName || 'FLEXO LIFESTYLE';
-  const whatsappNumber = settings.whatsappNumber || '919876543210';
+  const whatsappNumber = settings.whatsappNumber || '919579735623';
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, '');
 
   const quickMessages = [

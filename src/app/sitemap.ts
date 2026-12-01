@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/contact',
     '/shipping',
+    '/shipping-policy',
+    '/refund-policy',
     '/privacy',
     '/terms',
   ].map((route) => ({

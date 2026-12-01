@@ -33,7 +33,7 @@ const REVIEWS = [
 export default function Testimonials() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919876543210';
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919579735623';
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();

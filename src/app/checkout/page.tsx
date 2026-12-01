@@ -43,6 +43,7 @@ export default function CheckoutPage() {
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('upi');
   const [upiUtr, setUpiUtr] = useState('');
+  const [acceptedPolicies, setAcceptedPolicies] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -50,7 +51,7 @@ export default function CheckoutPage() {
   const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || 'FLEXO LIFESTYLE';
   const upiId = process.env.NEXT_PUBLIC_UPI_ID || 'flexo@upi';
   const upiName = process.env.NEXT_PUBLIC_UPI_NAME || 'Flexo Lifestyle';
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919876543210';
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919579735623';
 
   // Generated or preview order ID for UPI note
   const [previewOrderId] = useState(() => generateOrderId());
@@ -85,6 +86,11 @@ export default function CheckoutPage() {
 
     if (paymentMethod === 'upi' && !upiUtr.trim()) {
       setErrorMsg('Please enter your 12-digit UPI Transaction / UTR reference number after completing payment.');
+      return;
+    }
+
+    if (!acceptedPolicies) {
+      setErrorMsg('Please accept the Terms and Conditions and Privacy Policy to continue.');
       return;
     }
 
@@ -496,6 +502,36 @@ export default function CheckoutPage() {
                   {errorMsg}
                 </div>
               )}
+
+              {/* Policy Agreement Checkbox */}
+              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 cursor-pointer text-[11px] text-zinc-300 leading-relaxed">
+                <input
+                  type="checkbox"
+                  checked={acceptedPolicies}
+                  onChange={(e) => setAcceptedPolicies(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 rounded accent-gold-400 shrink-0 cursor-pointer"
+                  required
+                />
+                <span>
+                  I agree to the{' '}
+                  <Link href="/terms" target="_blank" className="text-gold-400 underline hover:text-gold-300 font-semibold">
+                    Terms and Conditions
+                  </Link>{' '}
+                  and{' '}
+                  <Link href="/privacy" target="_blank" className="text-gold-400 underline hover:text-gold-300 font-semibold">
+                    Privacy Policy
+                  </Link>
+                  , as well as the{' '}
+                  <Link href="/refund-policy" target="_blank" className="text-zinc-200 underline hover:text-white">
+                    Return &amp; Refund Policy
+                  </Link>{' '}
+                  and{' '}
+                  <Link href="/shipping" target="_blank" className="text-zinc-200 underline hover:text-white">
+                    Shipping Policy
+                  </Link>
+                  .
+                </span>
+              </label>
 
               {/* Submit Button */}
               <button

@@ -50,7 +50,7 @@ export default function Navbar() {
   }, []);
 
   const brandName = settings.brandName || 'FLEXO LIFESTYLE';
-  const whatsappNumber = settings.whatsappNumber || '919876543210';
+  const whatsappNumber = settings.whatsappNumber || '919579735623';
 
   useEffect(() => {
     const handleScroll = () => {

@@ -5,7 +5,7 @@ import { MessageCircle, Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-r
 
 export default function ContactPage() {
   const brandName = process.env.NEXT_PUBLIC_BRAND_NAME || 'FLEXO LIFESTYLE';
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919876543210';
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919579735623';
   const cleanNumber = whatsappNumber.replace(/\D/g, '');
 
   const [submitted, setSubmitted] = useState(false);
@@ -59,7 +59,9 @@ export default function ContactPage() {
                   <Mail className="w-5 h-5 text-gold-400 shrink-0" />
                   <div>
                     <span className="font-bold text-white block">Email Support</span>
-                    <span className="text-zinc-400">support@flexolifestyle.com</span>
+                    <a href="mailto:flexolifestyle.co@gmail.com" className="text-zinc-400 hover:text-gold-400 transition-colors">
+                      flexolifestyle.co@gmail.com
+                    </a>
                   </div>
                 </div>
 
@@ -74,8 +76,8 @@ export default function ContactPage() {
                 <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center gap-3">
                   <MapPin className="w-5 h-5 text-gold-400 shrink-0" />
                   <div>
-                    <span className="font-bold text-white block">Atelier Logistics</span>
-                    <span className="text-zinc-400">Bengaluru & Mumbai Hubs, India</span>
+                    <span className="font-bold text-white block">Store Operations</span>
+                    <span className="text-zinc-400">Nagpur, Maharashtra, India</span>
                   </div>
                 </div>
               </div>

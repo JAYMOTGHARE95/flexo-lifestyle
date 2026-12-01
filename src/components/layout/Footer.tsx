@@ -33,7 +33,7 @@ export default function Footer() {
   }, []);
 
   const brandName = settings.brandName || 'FLEXO LIFESTYLE';
-  const whatsappNumber = settings.whatsappNumber || '919876543210';
+  const whatsappNumber = settings.whatsappNumber || '919579735623';
 
   return (
     <footer className="bg-zinc-950 border-t border-zinc-800/80 text-zinc-400">
@@ -140,7 +140,7 @@ export default function Footer() {
 
           {/* Customer Care */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-200">Customer Care</h4>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-200">Customer Care &amp; Policies</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/track-order" className="hover:text-gold-400 transition-colors">
@@ -149,7 +149,22 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/shipping" className="hover:text-gold-400 transition-colors">
-                  Shipping & Delivery
+                  Shipping &amp; Delivery Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund-policy" className="hover:text-gold-400 transition-colors">
+                  Return &amp; Refund Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-gold-400 transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-gold-400 transition-colors">
+                  Terms &amp; Conditions
                 </Link>
               </li>
               <li>
@@ -160,18 +175,28 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Quick Info */}
+          {/* Quick Info & Contact */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-200">Flexo Club</h4>
-            <p className="text-xs text-zinc-400 leading-relaxed">
-              Stay plugged in with our exclusive community for drops, secret links, and private capsule sales.
-            </p>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-200">Contact &amp; Community</h4>
+            <div className="text-xs text-zinc-400 space-y-1.5 leading-relaxed">
+              <p>Nagpur, Maharashtra, India</p>
+              <p>
+                <a href="mailto:flexolifestyle.co@gmail.com" className="hover:text-gold-400 transition-colors">
+                  flexolifestyle.co@gmail.com
+                </a>
+              </p>
+              <p>
+                <a href="tel:+919579735623" className="hover:text-gold-400 transition-colors">
+                  +91 9579735623
+                </a>
+              </p>
+            </div>
             {settings.whatsappGroupLink && (
               <a
                 href={settings.whatsappGroupLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-400 hover:underline"
+                className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-400 hover:underline pt-1"
               >
                 Join WhatsApp Group &rarr;
               </a>
@@ -181,10 +206,12 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-10 mt-10 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-400 gap-4">
-          <p>© {new Date().getFullYear()} {brandName}. All Rights Reserved.</p>
-          <div className="flex items-center gap-6">
+          <p>© {new Date().getFullYear()} {brandName} (Nagpur, India). All Rights Reserved.</p>
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <Link href="/privacy" className="hover:text-zinc-200 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-zinc-200 transition-colors">Terms of Service</Link>
+            <Link href="/terms" className="hover:text-zinc-200 transition-colors">Terms &amp; Conditions</Link>
+            <Link href="/refund-policy" className="hover:text-zinc-200 transition-colors">Return &amp; Refund</Link>
+            <Link href="/shipping" className="hover:text-zinc-200 transition-colors">Shipping Policy</Link>
           </div>
         </div>
       </div>

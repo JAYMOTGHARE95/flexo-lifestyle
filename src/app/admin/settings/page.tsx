@@ -134,7 +134,7 @@ export default function AdminSettingsPage() {
                 required
                 value={settings.whatsappNumber}
                 onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
-                placeholder="e.g. 919876543210"
+                placeholder="e.g. 919579735623"
                 className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white font-mono focus:border-gold-400 focus:outline-none"
               />
               <p className="text-[11px] text-zinc-500">

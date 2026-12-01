@@ -22,7 +22,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const discountPercent = calculateDiscountPercentage(product.price, product.discountPrice);
   const displayPrice = product.discountPrice || product.price;
   const originalPrice = product.discountPrice ? product.price : null;
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919876543210';
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919579735623';
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();

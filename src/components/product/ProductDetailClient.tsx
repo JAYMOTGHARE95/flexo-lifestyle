@@ -99,7 +99,7 @@ export default function ProductDetailClient({
   const currentPrice = product.discountPrice || product.price;
   const originalPrice = product.discountPrice ? product.price : null;
   const savings = originalPrice ? originalPrice - currentPrice : 0;
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919876543210';
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919579735623';
 
   const handleAddToCart = () => {
     addItem(product, quantity, selectedSize, selectedColor);
@@ -333,17 +333,20 @@ export default function ProductDetailClient({
 
             {/* Trust Assurances */}
             <div className="grid grid-cols-3 gap-3 pt-4 border-t border-zinc-800 text-center text-zinc-400 text-[11px]">
-              <div className="p-2.5 rounded-xl bg-zinc-900/40 border border-zinc-855">
+              <Link href="/shipping" className="p-2.5 rounded-xl bg-zinc-900/40 border border-zinc-855 hover:border-gold-400/50 transition-colors">
                 <Truck className="w-4 h-4 text-gold-400 mx-auto mb-1" />
-                <span>Free Express Shipping</span>
-              </div>
-              <div className="p-2.5 rounded-xl bg-zinc-900/40 border border-zinc-855">
-                <MessageCircle className="w-4 h-4 text-emerald-400 mx-auto mb-1" />
-                <span>WhatsApp Help</span>
-              </div>
+                <span className="block">Free Shipping &gt; ₹999</span>
+                <span className="text-[9px] text-zinc-500 underline">Shipping Policy</span>
+              </Link>
+              <Link href="/refund-policy" className="p-2.5 rounded-xl bg-zinc-900/40 border border-zinc-855 hover:border-gold-400/50 transition-colors">
+                <RotateCcw className="w-4 h-4 text-gold-400 mx-auto mb-1" />
+                <span className="block">7-Day Returns</span>
+                <span className="text-[9px] text-zinc-500 underline">Refund Policy</span>
+              </Link>
               <div className="p-2.5 rounded-xl bg-zinc-900/40 border border-zinc-855">
                 <ShieldCheck className="w-4 h-4 text-gold-400 mx-auto mb-1" />
-                <span>100% Genuine Certified</span>
+                <span className="block">100% Genuine</span>
+                <span className="text-[9px] text-zinc-500">Quality Certified</span>
               </div>
             </div>
           </div>

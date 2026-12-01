@@ -3,9 +3,9 @@ import { SiteSettings } from './types';
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   brandName: process.env.NEXT_PUBLIC_BRAND_NAME || 'FLEXO LIFESTYLE',
   tagline: process.env.NEXT_PUBLIC_BRAND_TAGLINE || 'Wear it. Flaunt it. Flex it.',
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919876543210',
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919579735623',
   whatsappGroupLink: 'https://chat.whatsapp.com/invite/flexolifestyle',
-  whatsappQrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fwa.me%2F919876543210',
+  whatsappQrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fwa.me%2F919579735623',
   upiId: process.env.NEXT_PUBLIC_UPI_ID || 'flexo@upi',
   upiName: process.env.NEXT_PUBLIC_UPI_NAME || 'Flexo Lifestyle',
   announcementText: '⚡ Launch Special: Flat 10% OFF with code',

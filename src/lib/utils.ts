@@ -38,7 +38,7 @@ export function formatDate(dateString?: string): string {
   }).format(date);
 }
 
-export function getWhatsAppOrderUrl(order: Order, whatsappNumber: string = '919876543210'): string {
+export function getWhatsAppOrderUrl(order: Order, whatsappNumber: string = '919579735623'): string {
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, '');
   const itemsList = order.items
     .map(
@@ -70,7 +70,7 @@ Please confirm my order and share tracking updates. Thank you!`;
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
 }
 
-export function getWhatsAppProductUrl(productName: string, productUrl: string, whatsappNumber: string = '919876543210'): string {
+export function getWhatsAppProductUrl(productName: string, productUrl: string, whatsappNumber: string = '919579735623'): string {
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, '');
   const text = `Hello! I am interested in *${productName}* on ${process.env.NEXT_PUBLIC_BRAND_NAME || 'Flexo Lifestyle'}.
 Product Link: ${productUrl}
