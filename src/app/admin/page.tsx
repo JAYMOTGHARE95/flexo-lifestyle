@@ -59,12 +59,18 @@ export default function AdminDashboardPage() {
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/admin/products"
             className="px-4 py-2 rounded-xl bg-gold-400 hover:bg-gold-300 text-black font-bold text-xs uppercase tracking-wider transition-colors"
           >
             + Add New Product
+          </Link>
+          <Link
+            href="/admin/reviews"
+            className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-gold-400 font-semibold text-xs tracking-wider uppercase transition-colors"
+          >
+            ★ Ratings &amp; Reviews
           </Link>
           <Link
             href="/admin/orders"

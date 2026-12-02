@@ -23,6 +23,7 @@ export default function StoreSyncProvider({ children }: { children: React.ReactN
         const localProductsRaw = localStorage.getItem('flexo_products_v2');
         const localCatsRaw = localStorage.getItem('flexo_categories_v2');
         const localSettingsRaw = localStorage.getItem('flexo_site_settings_v1');
+        const localReviewsRaw = localStorage.getItem('flexo_reviews_v1');
 
         let shouldPushLocalToServer = false;
         let localProducts: Product[] | null = null;
@@ -90,6 +91,15 @@ export default function StoreSyncProvider({ children }: { children: React.ReactN
             if (localSettingsRaw !== serverSettingsStr) {
               localStorage.setItem('flexo_site_settings_v1', serverSettingsStr);
               window.dispatchEvent(new Event('site-settings-changed'));
+              changed = true;
+            }
+          }
+
+          if (serverData.reviews && Array.isArray(serverData.reviews)) {
+            const serverReviewsStr = JSON.stringify(serverData.reviews);
+            if (localReviewsRaw !== serverReviewsStr) {
+              localStorage.setItem('flexo_reviews_v1', serverReviewsStr);
+              window.dispatchEvent(new Event('reviews-updated'));
               changed = true;
             }
           }

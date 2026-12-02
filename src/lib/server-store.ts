@@ -1,13 +1,15 @@
 import fs from 'fs';
 import path from 'path';
-import { Product, Category, SiteSettings } from './types';
+import { Product, Category, SiteSettings, Review } from './types';
 import { SAMPLE_PRODUCTS, INITIAL_CATEGORIES } from './products-data';
 import { DEFAULT_SITE_SETTINGS } from './site-settings';
+import { INITIAL_REVIEWS } from './reviews-data';
 
 export interface StoreData {
   products: Product[];
   categories: Category[];
   settings: SiteSettings;
+  reviews: Review[];
   updatedAt: number;
 }
 
@@ -15,6 +17,7 @@ const DEFAULT_DATA: StoreData = {
   products: SAMPLE_PRODUCTS,
   categories: INITIAL_CATEGORIES,
   settings: DEFAULT_SITE_SETTINGS,
+  reviews: INITIAL_REVIEWS,
   updatedAt: Date.now(),
 };
 
@@ -41,8 +44,15 @@ export function getServerStoreData(): StoreData {
       const content = fs.readFileSync(filePath, 'utf-8');
       const parsed = JSON.parse(content);
       if (parsed && Array.isArray(parsed.products) && Array.isArray(parsed.categories)) {
-        memoryStoreCache = parsed;
-        return parsed;
+        const normalized: StoreData = {
+          products: parsed.products,
+          categories: parsed.categories,
+          settings: parsed.settings || DEFAULT_SITE_SETTINGS,
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : INITIAL_REVIEWS,
+          updatedAt: parsed.updatedAt || Date.now(),
+        };
+        memoryStoreCache = normalized;
+        return normalized;
       }
     } else {
       // Create initial store.json if not present
@@ -61,6 +71,7 @@ export function saveServerStoreData(data: Partial<StoreData>): StoreData {
     products: data.products || current.products || SAMPLE_PRODUCTS,
     categories: data.categories || current.categories || INITIAL_CATEGORIES,
     settings: data.settings || current.settings || DEFAULT_SITE_SETTINGS,
+    reviews: data.reviews || current.reviews || INITIAL_REVIEWS,
     updatedAt: Date.now(),
   };
 

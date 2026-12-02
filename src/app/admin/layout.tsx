@@ -15,7 +15,8 @@ import {
   X,
   Lock,
   QrCode,
-  Settings
+  Settings,
+  Star
 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 
@@ -91,6 +92,7 @@ export default function AdminLayout({
     { name: 'Orders & Payments', href: '/admin/orders', icon: ShoppingBag },
     { name: 'Products Catalog', href: '/admin/products', icon: Layers },
     { name: 'Categories & Subcategories', href: '/admin/categories', icon: FolderTree },
+    { name: 'Ratings & Reviews', href: '/admin/reviews', icon: Star },
     { name: 'WhatsApp & Settings', href: '/admin/settings', icon: QrCode },
   ];
 

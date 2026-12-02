@@ -86,10 +86,13 @@ export interface Review {
   id: string;
   productId: string;
   author: string;
+  city?: string;
   rating: number;
   comment: string;
   date: string;
   verifiedPurchase: boolean;
+  isApproved?: boolean;
+  source?: 'customer' | 'admin';
 }
 
 export interface SiteSettings {

@@ -46,6 +46,8 @@ export default function AdminProductsPage() {
     sizes: 'S, M, L, XL',
     colors: 'Pitch Black, Bone White',
     images: [] as string[],
+    rating: '5.0',
+    reviewCount: '1',
     isFeatured: false,
     isActive: true,
   });
@@ -100,6 +102,8 @@ export default function AdminProductsPage() {
       sizes: 'S, M, L, XL',
       colors: 'Pitch Black, Bone White',
       images: [],
+      rating: '5.0',
+      reviewCount: '1',
       isFeatured: false,
       isActive: true,
     });
@@ -120,6 +124,8 @@ export default function AdminProductsPage() {
       sizes: p.sizes.join(', '),
       colors: p.colors.map((c) => c.name).join(', '),
       images: p.images && p.images.length > 0 ? [...p.images] : [],
+      rating: String(p.rating ?? 5.0),
+      reviewCount: String(p.reviewCount ?? 1),
       isFeatured: p.isFeatured,
       isActive: p.isActive,
     });
@@ -203,6 +209,9 @@ export default function AdminProductsPage() {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)+/g, '');
 
+    const parsedRating = Math.min(5, Math.max(1, Number(formData.rating) || 5.0));
+    const parsedReviewCount = Math.max(0, Math.round(Number(formData.reviewCount) || 1));
+
     if (editingProduct) {
       // Edit
       const updated = products.map((p) =>
@@ -220,6 +229,8 @@ export default function AdminProductsPage() {
               sizes: sizesArray,
               colors: colorsArray,
               images: formData.images,
+              rating: parsedRating,
+              reviewCount: parsedReviewCount,
               isFeatured: formData.isFeatured,
               isActive: formData.isActive,
             }
@@ -243,8 +254,8 @@ export default function AdminProductsPage() {
         images: formData.images,
         isFeatured: formData.isFeatured,
         isActive: formData.isActive,
-        rating: 5.0,
-        reviewCount: 1,
+        rating: parsedRating,
+        reviewCount: parsedReviewCount,
       };
       persistProducts([newProduct, ...products], `Added "${formData.name}". Now live on website.`);
     }
@@ -395,6 +406,11 @@ export default function AdminProductsPage() {
                     >
                       {prod.stock} left
                     </span>
+                    <div className="text-[11px] text-gold-400 font-mono flex items-center gap-1 mt-0.5">
+                      <Star className="w-3 h-3 fill-current" />
+                      <span>{prod.rating}</span>
+                      <span className="text-zinc-500">({prod.reviewCount})</span>
+                    </div>
                   </td>
 
                   <td className="p-4">
@@ -699,6 +715,34 @@ export default function AdminProductsPage() {
                     onChange={(e) => setFormData({ ...formData, colors: e.target.value })}
                     placeholder="Pitch Black, Bone White, Cognac"
                     className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold-400"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="font-semibold text-zinc-300 block mb-1">Star Rating (1.0 - 5.0)</label>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min={1}
+                    max={5}
+                    value={formData.rating}
+                    onChange={(e) => setFormData({ ...formData, rating: e.target.value })}
+                    placeholder="4.9"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white font-mono focus:outline-none focus:border-gold-400"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-semibold text-zinc-300 block mb-1">Total Reviews Count</label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={formData.reviewCount}
+                    onChange={(e) => setFormData({ ...formData, reviewCount: e.target.value })}
+                    placeholder="24"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white font-mono focus:outline-none focus:border-gold-400"
                   />
                 </div>
               </div>
